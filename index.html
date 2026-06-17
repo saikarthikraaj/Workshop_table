@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Workshop Schedule | St. Joseph's College</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+            background: #f5f0eb;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 780px;
+            width: 100%;
+            background: white;
+            border-radius: 32px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.10);
+            padding: 30px 28px 36px;
+            text-align: center;
+        }
+
+        .college-name {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #0b2a4a;
+            letter-spacing: 0.5px;
+        }
+
+        .college-name span {
+            color: #e8b830;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            color: #1a2a3a;
+            margin: 8px 0 4px;
+        }
+
+        .subhead {
+            color: #5f7485;
+            font-size: 0.95rem;
+            margin-bottom: 24px;
+            border-bottom: 2px solid #eef2f6;
+            padding-bottom: 14px;
+        }
+
+        /* ---------- TABLE ---------- */
+        .schedule-table {
+            width: 100%;
+            border-collapse: collapse;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+        }
+
+        /* Header row – Saffron */
+        .schedule-table thead tr {
+            background: #ff9933; /* Saffron */
+            color: white;
+        }
+
+        .schedule-table th {
+            padding: 16px 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .schedule-table th:first-child {
+            border-radius: 16px 0 0 0;
+        }
+        .schedule-table th:last-child {
+            border-radius: 0 16px 0 0;
+        }
+
+        /* Body rows – alternating White & Green */
+        .schedule-table tbody tr {
+            transition: background 0.2s;
+        }
+
+        /* Friday – White (or light grey for contrast) */
+        .schedule-table tbody tr:nth-child(1) {
+            background: #ffffff;
+        }
+        .schedule-table tbody tr:nth-child(2) {
+            background: #f9f9f9; /* slight off-white for alternating */
+        }
+
+        /* Saturday – White (we can keep white) */
+        .schedule-table tbody tr:nth-child(3) {
+            background: #ffffff;
+        }
+        .schedule-table tbody tr:nth-child(4) {
+            background: #f9f9f9;
+        }
+
+        /* Sunday – Green */
+        .schedule-table tbody tr:nth-child(5) {
+            background: #138808; /* Indian green */
+            color: white;
+        }
+        .schedule-table tbody tr:nth-child(6) {
+            background: #138808;
+            color: white;
+        }
+
+        /* But we want the Sunday row to have white text on green */
+        .schedule-table tbody tr.green-row td {
+            color: white;
+        }
+
+        /* Table cells */
+        .schedule-table td {
+            padding: 14px 12px;
+            border-bottom: 1px solid #e9edf2;
+            text-align: center;
+            font-size: 0.95rem;
+        }
+
+        /* Remove border on last row */
+        .schedule-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Highlight the day column */
+        .schedule-table td:first-child {
+            font-weight: 600;
+        }
+
+        /* Topic column */
+        .schedule-table td:last-child {
+            font-weight: 500;
+        }
+
+        /* Additional styling: add a subtle border on the table */
+        .schedule-table {
+            border: 2px solid #ff9933;
+        }
+
+        /* Small screens */
+        @media (max-width: 600px) {
+            .container {
+                padding: 16px 12px 20px;
+            }
+            .schedule-table th,
+            .schedule-table td {
+                padding: 10px 6px;
+                font-size: 0.8rem;
+            }
+            .college-name {
+                font-size: 1.1rem;
+            }
+            h2 {
+                font-size: 1.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <!-- College header (optional) -->
+        <div class="college-name">
+            St. Joseph's College of Engineering <span>|</span> Chennai
+        </div>
+
+        <h2>📅 Workshop Schedule</h2>
+        <p class="subhead">Web Development Bootcamp · 3‑Day Intensive</p>
+
+        <!-- ====== Schedule Table ====== -->
+        <table class="schedule-table">
+            <thead>
+                <tr>
+                    <th>Day</th>
+                    <th>Begin</th>
+                    <th>End</th>
+                    <th>Topic</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Friday rows (White background) -->
+                <tr>
+                    <td rowspan="2">Friday</td>
+                    <td>9:00am</td>
+                    <td>1:00pm</td>
+                    <td>HTML</td>
+                </tr>
+                <tr>
+                    <td>2:00pm</td>
+                    <td>5:30pm</td>
+                    <td>CSS</td>
+                </tr>
+                <!-- Saturday rows (White) -->
+                <tr>
+                    <td rowspan="2">Saturday</td>
+                    <td>9:00am</td>
+                    <td>1:00pm</td>
+                    <td>JS and React Basics</td>
+                </tr>
+                <tr>
+                    <td>2:00pm</td>
+                    <td>5:30pm</td>
+                    <td>—</td>
+                </tr>
+                <!-- Sunday rows (Green background) -->
+                <tr class="green-row">
+                    <td rowspan="2">Sunday</td>
+                    <td>9:00am</td>
+                    <td>5:30pm</td>
+                    <td>Let's Build Foodie</td>
+                </tr>
+                <tr class="green-row">
+                    <td colspan="3" style="font-style:italic; font-weight:400;">
+                        🚀 Final Project &amp; Wrap‑up
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p style="margin-top:20px; font-size:0.85rem; color:#5f7485;">
+            🇮🇳 Saffron header · White rows · Green Sunday — Indian flag inspired
+        </p>
+
+    </div>
+</body>
+</html>
